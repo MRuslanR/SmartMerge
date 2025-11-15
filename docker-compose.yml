@@ -1,0 +1,16 @@
+# docker-compose.yml
+
+version: '3.8'
+
+services:
+  smartmerge-app:
+    build: .
+
+    # Имя контейнера для удобства
+    container_name: smartmerge_app
+
+    restart: unless-stopped
+
+    ports:
+      - "5002:5002"
+

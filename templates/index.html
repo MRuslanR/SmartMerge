@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartMerge - Document Processor</title>
+    <!-- Подключение библиотек и стилей -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- Верхний хедер приложения с новым названием -->
+    <header class="app-header">
+        <div class="logo">
+            SmartMerge
+        </div>
+        <!-- Кнопка "Начать заново", которая просто перезагружает страницу -->
+        <button id="reset-button" class="btn btn-outline-light" style="display: none;" onclick="window.location.reload()">
+            Начать заново
+        </button>
+    </header>
+
+    <!-- Основной контейнер для всего контента -->
+    <main class="app-main">
+        <!-- Секция загрузки (видна по умолчанию) -->
+        <section id="upload-section" class="app-section visible">
+            <div class="upload-container">
+                <form id="upload-form">
+                    <input type="file" id="zip-file-input" name="zip_file" accept=".zip" class="d-none" required>
+                    <div id="upload-zone">
+                        <div class="upload-icon"><i class="fas fa-file-archive"></i></div>
+                        <p><strong>Перетащите ZIP-архив сюда</strong></p>
+                        <p class="text-muted">или нажмите, чтобы выбрать файл</p>
+                    </div>
+                    <div id="file-name" class="text-center"></div>
+                    <div class="d-grid gap-2 mt-4">
+                        <button class="btn btn-gradient" type="submit" id="process-btn">
+                            <span class="spinner-border spinner-border-sm me-2" style="display: none;"></span>
+                            Анализировать и редактировать
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Секция логов и прогресса -->
+        <section id="processing-section" class="app-section">
+            <div class="processing-container">
+                <h5>Идет анализ документа...</h5>
+                <p class="text-muted">ИИ распознает текст и определяет порядок страниц. Это может занять несколько минут.</p>
+                <div class="progress my-3" role="progressbar">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" id="progress-bar" style="width: 0%">0%</div>
+                </div>
+                <p id="progress-text" class="text-center text-muted small"></p>
+                <div id="log-container"></div>
+                <div class="mt-3 text-center">
+                    <button class="btn btn-secondary" id="back-to-upload-btn" style="display: none;">
+                        Вернуться к загрузке
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция редактора -->
+        <section id="editor-section" class="app-section">
+            <div class="editor-controls">
+                <div class="controls-info">
+                    <h5>Редактор документа</h5>
+                    <p class="text-muted mb-0">Перетаскивайте страницы для сортировки, используйте кнопки для поворота или удаления.</p>
+                </div>
+                <button class="btn btn-gradient" id="assemble-btn">
+                    <span class="spinner-border spinner-border-sm me-2" style="display: none;"></span>
+                    Собрать документ
+                </button>
+            </div>
+            <div id="page-grid-wrapper" class="page-grid-wrapper">
+                <div id="page-grid" class="page-grid-container"></div>
+            </div>
+        </section>
+
+        <!-- Секция результатов -->
+        <section id="results-section" class="app-section">
+            <div class="results-container">
+                <div class="icon-success"><i class="fas fa-check-circle"></i></div>
+                <h4 class="text-success">Готово!</h4>
+                <p>Ваши файлы успешно собраны и готовы для скачивания:</p>
+                <div id="download-links" class="mb-4"></div>
+                <!-- Новая кнопка для возврата к редактированию -->
+                <button class="btn btn-secondary" id="back-to-editor-btn">
+                    Вернуться к редактированию
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно для просмотра изображений -->
+    <div id="image-modal" class="modal-overlay">
+        <span class="modal-close">&times;</span>
+        <button class="modal-nav modal-prev" id="modal-prev-btn" title="Предыдущее изображение">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="modal-nav modal-next" id="modal-next-btn" title="Следующее изображение">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <button class="modal-rotate" id="modal-rotate-btn" title="Повернуть изображение на 90°">
+            <i class="fas fa-sync-alt"></i>
+        </button>
+        <div class="modal-content-wrapper">
+            <img class="modal-content" id="modal-image-content">
+            <div class="modal-filename" id="modal-filename"></div>
+        </div>
+    </div>
+
+    <!-- Контейнер для всплывающих уведомлений (toast) -->
+    <div id="toast-notification" class="toast-container"></div>
+
+    <!-- Подключение скриптов -->
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
